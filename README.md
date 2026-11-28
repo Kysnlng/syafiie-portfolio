@@ -1,5 +1,7 @@
 # Muhammad Syafiie — Video Editor portfolio
 
+**Live:** https://kysnlng.github.io/syafiie-portfolio/ (GitHub Pages, redeploys automatically on every push to `master`; QR code: `site-qr.png`)
+
 A one-page portfolio for **Muhammad Syafiie bin Mokhtar** (Video Editor | Content Editor | Content Creator).
 It has one goal: getting brands and creators to tap **Chat on WhatsApp**.
 
