@@ -1,6 +1,6 @@
-# Muhammad Syafie — Video Editor portfolio
+# Muhammad Syafiie — Video Editor portfolio
 
-A one-page portfolio for **Muhammad Syafie bin Mokhtar** (Video Editor | Content Editor | Content Creator).
+A one-page portfolio for **Muhammad Syafiie bin Mokhtar** (Video Editor | Content Editor | Content Creator).
 It has one goal: getting brands and creators to tap **Chat on WhatsApp**.
 
 It's plain HTML, CSS and JS with no framework and no runtime dependencies. The shipped site is everything except `scripts/`, `node_modules/`, `.cache/` and `.env`.
@@ -25,6 +25,18 @@ Requires Node 18+.
 npm install          # dev tools only: ffmpeg-static, sharp
 npm run dev          # writes data/config.js, serves http://localhost:5173
 ```
+
+### Open it on your phone
+
+```bash
+npm run phone        # LAN link + QR code, plus a temporary public link (cloudflared)
+```
+
+The server binds to `0.0.0.0` and prints `http://<this-PC-IP>:5173` with a QR code. Your phone must be on the **same Wi-Fi**. If it doesn't load, allow Node.js on *Private networks* when Windows Firewall asks, check the Wi-Fi is set to *Private* (not Public) in Windows settings, and make sure the link ends in `:5173`. The public `*.trycloudflare.com` link works on any network but changes every time the server restarts (cloudflared is downloaded to `.cache/bin/`).
+
+### Showcase image
+
+With the server running: `npm run showcase`. It captures full-page desktop (1440 @2x) and mobile (390 @3x) screenshots with Playwright + Edge, then composes `showcase/syafiie-site-showcase.png` (4000 px) plus desktop-only and mobile-only versions.
 
 To deploy, upload the repo to any static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages) **without** `.env`, `scripts/` or `node_modules/`. There's no build step on the host, because the generated files are committed.
 
@@ -81,4 +93,4 @@ npm run check        # confirms every embed is publicly playable
 
 - EN/BM toggle: the choice is saved per visitor and defaults to BM when the phone's language is Malay. Copy lives in the `T` object at the top of `js/main.js`.
 - Motion respects `prefers-reduced-motion`. On phones and data-saver connections the hero reel shows poster frames with a slow zoom instead of playing video.
-- The cartoon sticker (`assets/syafie-cartoon.png` / `.webp`) was generated with reAPI from the client photo (`assets/client.png`). The white die-cut border and outline were added by `scripts/cutout.mjs`.
+- The cartoon sticker (`assets/syafiie-cartoon.png` / `.webp`) was generated with reAPI from the client photo (`assets/client.png`). The white die-cut border and outline were added by `scripts/cutout.mjs`.

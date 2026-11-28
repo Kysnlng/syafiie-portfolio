@@ -1,5 +1,5 @@
 /* =========================================================
-   Muhammad Syafie — portfolio
+   Muhammad Syafiie — portfolio
    Palette: warm paper + studio ink + REC orange (+ butter for stickers)
    Type: Archivo (variable width) display · DM Sans body · Caveat notes
    ========================================================= */
@@ -402,6 +402,7 @@ body.lb-open::before { display: none; }
   .lb__foot { padding-top: 12px; }
   .lb__hint { display: none; }
   .footer { justify-content: center; text-align: center; padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+  .spark--e { top: -2%; right: 8%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -6,7 +6,7 @@ const card = async (f, w, h) => sharp(f).resize(w, h, { fit: 'cover' })
 const clips = ['01', '05', '06', '09'];
 const layers = [];
 for (let i = 0; i < clips.length; i++) layers.push({ input: await card(`assets/hero-clips/clip-${clips[i]}.jpg`, 190, 338), left: 50 + i * 205, top: i % 2 ? 175 : 145 });
-const sticker = await sharp('assets/syafie-cartoon.png').resize({ height: 560 }).toBuffer();
+const sticker = await sharp('assets/syafiie-cartoon.png').resize({ height: 560 }).toBuffer();
 layers.push({ input: sticker, left: 690, top: 50 });
 await sharp({ create: { width: W, height: H, channels: 3, background: '#F3EEE5' } })
   .composite([{ input: Buffer.from(`<svg width="${W}" height="${H}"><rect y="${H - 26}" width="${W}" height="26" fill="#FF4A1C"/></svg>`) }, ...layers])

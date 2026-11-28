@@ -1,4 +1,4 @@
-/* Muhammad Syafie — portfolio runtime.
+/* Muhammad Syafiie — portfolio runtime.
    Reads only data/videos.json, data/hero-clips.json and data/config.js (no API keys). */
 
 const CFG = window.SITE_CONFIG || { whatsappNumber: '60000000000', whatsappIsPlaceholder: true };
@@ -32,10 +32,10 @@ const T = {
       UGC: 'Creator-style videos that feel native to social.',
     },
     catName: (c) => c,
-    wa: 'Hi Syafie, I saw your portfolio and I\'d like to work with you.',
-    waVideo: (t) => `Hi Syafie, I saw "${t}" in your portfolio and I'd like a video like this.`,
+    wa: 'Hi Syafiie, I saw your portfolio and I\'d like to work with you.',
+    waVideo: (t) => `Hi Syafiie, I saw "${t}" in your portfolio and I'd like a video like this.`,
     clipLabels: { 'Ad edit': 'Ad edit', 'Story ad': 'Story ad', Headtalk: 'Headtalk', 'AI video': 'AI video', '3D animation': '3D animation', UGC: 'UGC' },
-    watch: 'Watch', of: 'of', pageTitle: 'Muhammad Syafie · Video Editor',
+    watch: 'Watch', of: 'of', pageTitle: 'Muhammad Syafiie · Video Editor',
   },
   ms: {
     skip: 'Langkau ke portfolio', 'nav.work': 'Portfolio', 'nav.contact': 'Hubungi',
@@ -58,10 +58,10 @@ const T = {
       UGC: 'Video gaya kreator yang terasa asli di media sosial.',
     },
     catName: (c) => ({ Production: 'Produksi', Story: 'Cerita', Animation: 'Animasi', Testimonial: 'Testimoni' }[c] || c),
-    wa: 'Hi Syafie, saya dah tengok portfolio anda dan nak bekerjasama.',
-    waVideo: (t) => `Hi Syafie, saya nampak "${t}" dalam portfolio anda dan nak video macam ni.`,
+    wa: 'Hi Syafiie, saya dah tengok portfolio anda dan nak bekerjasama.',
+    waVideo: (t) => `Hi Syafiie, saya nampak "${t}" dalam portfolio anda dan nak video macam ni.`,
     clipLabels: { 'Ad edit': 'Edit iklan', 'Story ad': 'Iklan cerita', Headtalk: 'Headtalk', 'AI video': 'Video AI', '3D animation': 'Animasi 3D', UGC: 'UGC' },
-    watch: 'Tonton', of: 'daripada', pageTitle: 'Muhammad Syafie · Editor Video',
+    watch: 'Tonton', of: 'daripada', pageTitle: 'Muhammad Syafiie · Editor Video',
   },
 };
 let lang = (localStorage.getItem('lang') || (navigator.language || '').toLowerCase().startsWith('ms') && 'ms') || 'en';
