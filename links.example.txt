@@ -1,0 +1,4 @@
+# Fallback list used ONLY if the Drive API fails (copy to links.txt).
+# One Drive link per line. Optional form:  Category | Title | link
+UGC | Honey Cream 01 | https://drive.google.com/file/d/1iylCYEzlK98LjYfAsJerc-3md1OkBwWs/view?usp=sharing
+https://drive.google.com/file/d/FILE_ID/view

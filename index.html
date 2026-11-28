@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Muhammad Syafie · Video Editor</title>
+  <meta name="description" content="Muhammad Syafie bin Mokhtar — Video Editor, Content Editor and Content Creator. Editing videos for ads and content, including AI video production.">
+  <meta name="theme-color" content="#F3EEE5">
+  <meta property="og:title" content="Muhammad Syafie · Video Editor">
+  <meta property="og:description" content="Video Editor | Content Editor | Content Creator. Editing videos for ads and content, including AI video production.">
+  <meta property="og:image" content="assets/og.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=DM+Sans:opsz,wght@9..40,400..700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Intro is opt-in: only hide hero elements when JS runs, and never for longer than 2.5s.
+    document.documentElement.classList.add('is-loading');
+    setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 2500);
+  </script>
+  <script src="data/config.js"></script>
+</head>
+<body>
+  <a class="skip" href="#work" data-i18n="skip">Skip to portfolio</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="top">
+    <a class="nav__logo" href="#top" aria-label="Muhammad Syafie, back to top">
+      <span class="rec-dot" aria-hidden="true"></span>Syafie<span class="nav__logo-dot">.</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#work" data-i18n="nav.work">Portfolio</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="nav__right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ms" aria-pressed="false">BM</button>
+      </div>
+      <a class="btn btn--wa btn--sm" data-wa href="#" target="_blank" rel="noopener">
+        <svg class="ico"><use href="#i-wa"/></svg><span data-i18n="cta.chat">Chat on WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="hero__inner">
+        <p class="hero__roles">
+          <span class="rec-chip"><span class="rec-dot" aria-hidden="true"></span>REC</span>
+          <span data-i18n="roles">Video Editor | Content Editor | Content Creator</span>
+        </p>
+
+        <h1 class="hero__name" id="hero-name">
+          <span class="line line--1"><span class="word">Muhammad</span></span>
+          <span class="line line--2"><span class="word accent">Syafie</span><span class="bin">bin Mokhtar</span></span>
+        </h1>
+
+        <p class="hero__offer" data-i18n="offer">I edit videos for ads and content, including AI video production.</p>
+
+        <div class="hero__ctas">
+          <a class="btn btn--wa btn--lg" data-wa href="#" target="_blank" rel="noopener">
+            <svg class="ico"><use href="#i-wa"/></svg><span data-i18n="cta.chat">Chat on WhatsApp</span>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="#work">
+            <span data-i18n="cta.work">View my work</span><svg class="ico"><use href="#i-down"/></svg>
+          </a>
+        </div>
+
+        <!-- sticker portrait -->
+        <figure class="sticker" aria-hidden="true">
+          <picture><source srcset="assets/syafie-cartoon.webp" type="image/webp"><img class="sticker__img" src="assets/syafie-cartoon.png" alt="" width="680" height="753" decoding="async" fetchpriority="high"></picture>
+          <figcaption class="note note--sticker">
+            <span data-i18n="note.me">that's me!</span>
+            <svg class="note__arrow" viewBox="0 0 80 60"><path d="M6 8 C 30 4, 58 14, 68 44" /><path d="M58 38 L68 46 L72 33" /></svg>
+          </figcaption>
+          <svg class="spark spark--a"><use href="#i-spark"/></svg>
+          <svg class="spark spark--b"><use href="#i-star"/></svg>
+          <svg class="spark spark--c"><use href="#i-spark"/></svg>
+        </figure>
+      </div>
+
+      <!-- drifting reel -->
+      <div class="reel" aria-label="Clips from recent edits">
+        <div class="reel__row" data-dir="left"><div class="reel__track"></div></div>
+        <div class="reel__row" data-dir="right"><div class="reel__track"></div></div>
+        <p class="note note--reel" aria-hidden="true">
+          <svg class="note__arrow note__arrow--flip" viewBox="0 0 80 60"><path d="M6 8 C 30 4, 58 14, 68 44" /><path d="M58 38 L68 46 L72 33" /></svg>
+          <span data-i18n="note.reel">tap any clip to watch</span>
+        </p>
+      </div>
+      <svg class="tear tear--bottom" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48L0 23L43 13L77 22L118 12L169 25L208 17L256 27L286 23L320 27L352 25L393 15L422 34L475 13L515 35L548 21L590 27L625 14L679 22L713 24L750 14L798 19L835 12L887 16L938 22L972 26L1010 30L1055 14L1089 22L1119 11L1158 28L1203 35L1239 21L1280 21L1330 22L1369 17L1403 29L1434 17L1440 32V48Z"/></svg>
+    </section>
+
+    <!-- ============ PORTFOLIO ============ -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="work__head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__num" data-count-all>36</span> <span data-i18n="work.videos">videos</span></p>
+          <h2 class="work__title" id="work-title" data-i18n="work.title">Portfolio</h2>
+        </div>
+        <div class="view-toggle" role="group" aria-label="Layout">
+          <button type="button" data-view="reel" aria-pressed="true"><svg class="ico"><use href="#i-reel"/></svg><span data-i18n="view.reel">Reel</span></button>
+          <button type="button" data-view="grid" aria-pressed="false"><svg class="ico"><use href="#i-grid"/></svg><span data-i18n="view.grid">Grid</span></button>
+        </div>
+      </div>
+
+      <div class="chips" role="tablist" aria-label="Categories"></div>
+      <p class="cat-desc" aria-live="polite"></p>
+
+      <!-- centre-focus carousel -->
+      <div class="carousel" data-view-pane="reel">
+        <div class="carousel__track" tabindex="0" aria-label="Videos, swipe or use arrow keys"></div>
+        <div class="carousel__ui">
+          <button class="round" type="button" data-car="prev" aria-label="Previous video"><svg class="ico"><use href="#i-left"/></svg></button>
+          <p class="carousel__count" aria-live="polite"><span data-car-i>01</span> / <span data-car-n>36</span></p>
+          <button class="round" type="button" data-car="next" aria-label="Next video"><svg class="ico"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+
+      <!-- grid -->
+      <div class="grid-wrap" data-view-pane="grid" hidden>
+        <ul class="grid" role="list"></ul>
+        <button class="btn btn--ghost btn--light more" type="button" hidden><span data-i18n="more">Load more</span></button>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <svg class="tear tear--top" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L0 33L49 35L97 25L144 25L173 28L221 28L257 29L310 36L361 15L393 27L443 14L482 18L523 27L552 24L600 21L647 13L699 22L732 33L765 19L813 17L842 35L875 27L928 18L973 12L1003 21L1051 33L1089 23L1121 35L1165 18L1207 25L1256 25L1304 36L1344 26L1380 26L1423 15L1440 10V0Z"/></svg>
+      <div class="contact__inner">
+        <svg class="spark spark--d" aria-hidden="true"><use href="#i-star"/></svg>
+        <svg class="spark spark--e" aria-hidden="true"><use href="#i-spark"/></svg>
+        <h2 class="contact__title" id="contact-title">
+          <span data-i18n="contact.l1">Got a video</span>
+          <span class="accent" data-i18n="contact.l2">to make?</span>
+        </h2>
+        <p class="contact__sub" data-i18n="contact.sub">Brands and creators, let's work together.</p>
+        <a class="btn btn--wa btn--xl" data-wa href="#" target="_blank" rel="noopener">
+          <svg class="ico"><use href="#i-wa"/></svg><span data-i18n="cta.chat">Chat on WhatsApp</span>
+        </a>
+        <ul class="contact__roles" data-roles></ul>
+      </div>
+      <footer class="footer">
+        <p>© <span data-year>2026</span> Muhammad Syafie bin Mokhtar</p>
+        <a href="#top" class="footer__top"><span data-i18n="top">Back to top</span> <svg class="ico"><use href="#i-up"/></svg></a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- floating WhatsApp -->
+  <a class="fab" data-wa href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg class="ico"><use href="#i-wa"/></svg><span class="fab__label" data-i18n="cta.chatShort">Chat</span>
+  </a>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lb" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+    <div class="lb__backdrop" data-lb="close"></div>
+    <div class="lb__panel">
+      <div class="lb__bar">
+        <p class="lb__meta"><span class="tag" data-lb-cat></span><span class="lb__count" data-lb-count></span></p>
+        <button class="round round--light" type="button" data-lb="close" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="lb__stage">
+        <button class="round round--light lb__nav lb__nav--prev" type="button" data-lb="prev" aria-label="Previous video"><svg class="ico"><use href="#i-left"/></svg></button>
+        <div class="lb__frame">
+          <img class="lb__poster" alt="">
+          <div class="lb__loader" aria-hidden="true"><span></span></div>
+        </div>
+        <button class="round round--light lb__nav lb__nav--next" type="button" data-lb="next" aria-label="Next video"><svg class="ico"><use href="#i-right"/></svg></button>
+      </div>
+      <div class="lb__foot">
+        <h3 class="lb__title" id="lb-title"></h3>
+        <a class="btn btn--wa" data-wa data-wa-ctx href="#" target="_blank" rel="noopener">
+          <svg class="ico"><use href="#i-wa"/></svg><span data-i18n="cta.likeThis">Like this? Let's make yours</span>
+        </a>
+      </div>
+      <p class="lb__hint" data-i18n="lb.hint">Swipe or use ← → to browse · Esc to close</p>
+    </div>
+  </div>
+
+  <!-- ============ ICON SPRITE ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.93 9.93 0 0 0-8.5 15.06L2 22l5.06-1.5A9.94 9.94 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .9.9-2.93-.2-.3a8.18 8.18 0 1 1 6.8 3.66Zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42l-.75-1.8c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.17 3.68c1.55.67 2.16.73 2.93.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.06-.1-.22-.17-.47-.29Z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+    <symbol id="i-reel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M8 5h8v14H8zM3 7h2v10H3zM19 7h2v10h-2z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 40 40"><path d="M20 0c1.6 10.6 8.4 18.4 20 20-11.6 1.6-18.4 9.4-20 20-1.6-10.6-8.4-18.4-20-20C11.6 18.4 18.4 10.6 20 0Z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 40 40"><path d="m20 2 4.6 11.6L37 12l-8.8 9.2L33 33l-13-6-13 6 4.8-11.8L3 12l12.4 1.6Z"/></symbol>
+  </svg>
+
+  <script src="js/main.js" type="module"></script>
+</body>
+</html>
