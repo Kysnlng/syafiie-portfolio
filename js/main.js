@@ -513,7 +513,7 @@ function buildReel(clips) {
     entries.forEach(({ target, isIntersecting }) => (isIntersecting ? visible.add(target) : visible.delete(target)));
     clearTimeout(syncT); syncT = setTimeout(sync, 80);
   }, { rootMargin: '0px 120px' });
-  const start = () => $('.reel video').forEach((v) => io.observe(v));
+  const start = () => $$('.reel video').forEach((v) => io.observe(v));
   const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1));
   let started = false;
   const go = () => { if (started) return; started = true; idle(start, { timeout: 2000 }); };
