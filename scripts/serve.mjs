@@ -3,6 +3,7 @@
 //   npm run dev     →  prints localhost + LAN link + QR code
 //   npm run phone   →  same, plus a temporary public cloudflared link
 import { createServer } from 'node:http';
+import { createGzip } from 'node:zlib';
 import { networkInterfaces } from 'node:os';
 import { spawn } from 'node:child_process';
 import { createReadStream, statSync, existsSync } from 'node:fs';
@@ -31,8 +32,14 @@ createServer((req, res) => {
     res.writeHead(206, { 'Content-Type': type, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Accept-Ranges': 'bytes', 'Content-Length': end - start + 1 });
     createReadStream(file, { start, end }).pipe(res);
   } else {
-    res.writeHead(200, { 'Content-Type': type, 'Content-Length': size, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache' });
-    createReadStream(file).pipe(res);
+    const cache = /\/assets\//.test(p) ? 'public, max-age=86400' : 'no-cache';
+    if (/^(text|application\/json)|javascript|svg/.test(type) && /gzip/.test(req.headers['accept-encoding'] || '')) {
+      res.writeHead(200, { 'Content-Type': type, 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding', 'Cache-Control': cache });
+      createReadStream(file).pipe(createGzip()).pipe(res);
+    } else {
+      res.writeHead(200, { 'Content-Type': type, 'Content-Length': size, 'Accept-Ranges': 'bytes', 'Cache-Control': cache });
+      createReadStream(file).pipe(res);
+    }
   }
 }).listen(PORT, HOST, async () => {
   const lan = lanIPs();
@@ -49,7 +56,7 @@ createServer((req, res) => {
 function lanIPs() {
   const out = [];
   for (const [name, addrs] of Object.entries(networkInterfaces())) {
-    if (/vEthernet|VirtualBox|VMware|WSL|Hyper-V|Loopback|Bluetooth/i.test(name)) continue;
+    if (/vEthernet|VirtualBox|VMware|WSL|Hyper-V|Loopback|Bluetooth|TUN|TAP|VPN|WireGuard|Proton|Nord|Tailscale|ZeroTier/i.test(name)) continue;
     for (const a of addrs || []) if (a.family === 'IPv4' && !a.internal && !a.address.startsWith('169.254.')) out.push(a.address);
   }
   // prefer typical home-router ranges first

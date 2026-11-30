@@ -10,9 +10,10 @@
   <meta property="og:description" content="Video Editor | Content Editor | Content Creator. Editing videos for ads and content, including AI video production.">
   <meta property="og:image" content="assets/og.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=DM+Sans:opsz,wght@9..40,400..700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
   <script>
     // Intro is opt-in: only hide hero elements when JS runs, and never for longer than 2.5s.
@@ -52,6 +53,13 @@
           <span class="rec-chip"><span class="rec-dot" aria-hidden="true"></span>REC</span>
           <span data-i18n="roles">Video Editor | Content Editor | Content Creator</span>
         </p>
+        <ul class="hero__services" aria-label="Services">
+          <li><a href="#ai-video" data-i18n="svc.ai">AI Video</a></li>
+          <li><a href="#video" data-i18n="svc.edit">Video Editing</a></li>
+          <li><a href="#video-ads" data-i18n="svc.ads">Video Ads</a></li>
+          <li><a href="#social-media" data-i18n="svc.social">Social Media Content</a></li>
+          <li><a href="#design" data-i18n="svc.design">Design</a></li>
+        </ul>
 
         <h1 class="hero__name" id="hero-name">
           <span class="line line--1"><span class="word">Muhammad</span></span>
@@ -71,7 +79,7 @@
 
         <!-- sticker portrait -->
         <figure class="sticker" aria-hidden="true">
-          <picture><source srcset="assets/syafiie-cartoon.webp" type="image/webp"><img class="sticker__img" src="assets/syafiie-cartoon.png" alt="" width="680" height="753" decoding="async" fetchpriority="high"></picture>
+          <picture><source srcset="assets/syafiie-cartoon-360.webp 360w, assets/syafiie-cartoon-480.webp 480w, assets/syafiie-cartoon.webp 680w" sizes="(max-width: 640px) 54vw, (max-width: 1180px) 25vw, 400px" type="image/webp"><img class="sticker__img" src="assets/syafiie-cartoon.png" alt="" width="680" height="753" decoding="async" fetchpriority="high"></picture>
           <figcaption class="note note--sticker">
             <span data-i18n="note.me">that's me!</span>
             <svg class="note__arrow" viewBox="0 0 80 60"><path d="M6 8 C 30 4, 58 14, 68 44" /><path d="M58 38 L68 46 L72 33" /></svg>
@@ -82,6 +90,16 @@
         </figure>
       </div>
 
+      <script>
+        // split the name into letters for the reveal, then start the intro immediately
+        document.querySelectorAll('.hero__name .word').forEach(function (w, li) {
+          var text = w.textContent; w.textContent = '';
+          var sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = text; w.appendChild(sr);
+          Array.from(text).forEach(function (ch, ci) { var s = document.createElement('span'); s.className = 'char'; s.setAttribute('aria-hidden', 'true'); s.textContent = ch; s.style.setProperty('--ci', ci); s.style.setProperty('--li', li); w.appendChild(s); });
+        });
+        // start the reveal on the next frames (no forced layout while parsing)
+        requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.remove('is-loading'); }); });
+      </script>
       <!-- drifting reel -->
       <div class="reel" aria-label="Clips from recent edits">
         <div class="reel__row" data-dir="left"><div class="reel__track"></div></div>
@@ -98,32 +116,47 @@
     <section class="work" id="work" aria-labelledby="work-title">
       <div class="work__head">
         <div>
-          <p class="eyebrow"><span class="eyebrow__num" data-count-all>36</span> <span data-i18n="work.videos">videos</span></p>
+          <p class="eyebrow"><span class="eyebrow__num" data-count-all>0</span> <span data-i18n="work.works">works</span></p>
           <h2 class="work__title" id="work-title" data-i18n="work.title">Portfolio</h2>
         </div>
-        <div class="view-toggle" role="group" aria-label="Layout">
-          <button type="button" data-view="reel" aria-pressed="true"><svg class="ico"><use href="#i-reel"/></svg><span data-i18n="view.reel">Reel</span></button>
-          <button type="button" data-view="grid" aria-pressed="false"><svg class="ico"><use href="#i-grid"/></svg><span data-i18n="view.grid">Grid</span></button>
-        </div>
       </div>
 
-      <div class="chips" role="tablist" aria-label="Categories"></div>
-      <p class="cat-desc" aria-live="polite"></p>
+      <!-- level 1: pillars -->
+      <div class="pillars" role="tablist" aria-label="Portfolio"></div>
 
-      <!-- centre-focus carousel -->
-      <div class="carousel" data-view-pane="reel">
-        <div class="carousel__track" tabindex="0" aria-label="Videos, swipe or use arrow keys"></div>
-        <div class="carousel__ui">
-          <button class="round" type="button" data-car="prev" aria-label="Previous video"><svg class="ico"><use href="#i-left"/></svg></button>
-          <p class="carousel__count" aria-live="polite"><span data-car-i>01</span> / <span data-car-n>36</span></p>
-          <button class="round" type="button" data-car="next" aria-label="Next video"><svg class="ico"><use href="#i-right"/></svg></button>
+      <div class="work__body" id="work-body">
+        <!-- level 2: sub-categories -->
+        <div class="chips" role="tablist" aria-label="Categories"></div>
+        <div class="work__bar">
+          <p class="cat-desc" aria-live="polite"></p>
+          <div class="view-toggle" role="group" aria-label="Layout">
+            <button type="button" data-view="reel" aria-pressed="true"><svg class="ico"><use href="#i-reel"/></svg><span data-i18n="view.reel">Reel</span></button>
+            <button type="button" data-view="grid" aria-pressed="false"><svg class="ico"><use href="#i-grid"/></svg><span data-i18n="view.grid">Grid</span></button>
+          </div>
         </div>
-      </div>
+        <div class="tags" role="group" aria-label="Filter" hidden></div>
 
-      <!-- grid -->
-      <div class="grid-wrap" data-view-pane="grid" hidden>
-        <ul class="grid" role="list"></ul>
-        <button class="btn btn--ghost btn--light more" type="button" hidden><span data-i18n="more">Load more</span></button>
+        <!-- level 3: content -->
+        <div class="stage">
+          <div class="carousel" data-pane="reel" hidden>
+            <div class="carousel__track" tabindex="0" aria-label="Works, swipe or use arrow keys"></div>
+            <div class="carousel__ui">
+              <button class="round" type="button" data-car="prev" aria-label="Previous"><svg class="ico"><use href="#i-left"/></svg></button>
+              <p class="carousel__count" aria-live="polite"><span data-car-i>01</span> / <span data-car-n>01</span></p>
+              <button class="round" type="button" data-car="next" aria-label="Next"><svg class="ico"><use href="#i-right"/></svg></button>
+            </div>
+          </div>
+          <div class="grid-wrap" data-pane="grid" hidden><ul class="grid" role="list"></ul></div>
+          <div class="masonry" data-pane="masonry" hidden></div>
+          <div class="featured" data-pane="featured" hidden></div>
+          <button class="btn btn--ghost btn--light more" type="button" hidden><span data-i18n="more">Load more</span></button>
+        </div>
+
+        <!-- contextual CTA -->
+        <div class="cat-cta">
+          <p class="cat-cta__text"></p>
+          <a class="btn btn--wa btn--sm" data-wa data-wa-cat href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span data-i18n="cta.chat">Chat on WhatsApp</span></a>
+        </div>
       </div>
     </section>
 
@@ -164,12 +197,13 @@
         <button class="round round--light" type="button" data-lb="close" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
       </div>
       <div class="lb__stage">
-        <button class="round round--light lb__nav lb__nav--prev" type="button" data-lb="prev" aria-label="Previous video"><svg class="ico"><use href="#i-left"/></svg></button>
+        <button class="round round--light lb__nav lb__nav--prev" type="button" data-lb="prev" aria-label="Previous"><svg class="ico"><use href="#i-left"/></svg></button>
         <div class="lb__frame">
+          <img class="lb__img" alt="" hidden>
           <img class="lb__poster" alt="">
           <div class="lb__loader" aria-hidden="true"><span></span></div>
         </div>
-        <button class="round round--light lb__nav lb__nav--next" type="button" data-lb="next" aria-label="Next video"><svg class="ico"><use href="#i-right"/></svg></button>
+        <button class="round round--light lb__nav lb__nav--next" type="button" data-lb="next" aria-label="Next"><svg class="ico"><use href="#i-right"/></svg></button>
       </div>
       <div class="lb__foot">
         <h3 class="lb__title" id="lb-title"></h3>
@@ -177,7 +211,7 @@
           <svg class="ico"><use href="#i-wa"/></svg><span data-i18n="cta.likeThis">Like this? Let's make yours</span>
         </a>
       </div>
-      <p class="lb__hint" data-i18n="lb.hint">Swipe or use ← → to browse · Esc to close</p>
+      <p class="lb__hint" data-lb-hint data-i18n="lb.hint">Swipe or use ← → to browse · Esc to close</p>
     </div>
   </div>
 
@@ -190,6 +224,9 @@
     <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-6 6 6-6 6 6"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6Z"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm4.5 10.5L20 20M11 8.5v5M8.5 11h5"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></symbol>
     <symbol id="i-grid" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
     <symbol id="i-reel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M8 5h8v14H8zM3 7h2v10H3zM19 7h2v10h-2z"/></symbol>
     <symbol id="i-spark" viewBox="0 0 40 40"><path d="M20 0c1.6 10.6 8.4 18.4 20 20-11.6 1.6-18.4 9.4-20 20-1.6-10.6-8.4-18.4-20-20C11.6 18.4 18.4 10.6 20 0Z"/></symbol>

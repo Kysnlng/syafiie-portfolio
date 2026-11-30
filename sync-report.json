@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-11-30T18:11:54.682Z",
+  "folderId": "1jGKVG6pHE5D4mIZGxg4zvOKnD56nmkIZ",
+  "counts": {
+    "ai-video": 36,
+    "video-ads": 5,
+    "video-marketing": 5,
+    "video-content": 11,
+    "talent-on-camera": 1,
+    "content-creation": 4,
+    "ig-thumbnails": 13,
+    "posters-banners": 6,
+    "ad-designs": 5,
+    "youtube": 4
+  },
+  "warnings": [],
+  "errors": [],
+  "ignored": [],
+  "unplaced": [],
+  "flagged": [],
+  "uncertainAI": [],
+  "cache": {
+    "hit": 75,
+    "processed": 7
+  },
+  "unverified": []
+}

@@ -1,98 +1,66 @@
 [
   {
     "src": "assets/hero-clips/clip-01.mp4",
-    "poster": "assets/hero-clips/clip-01.jpg",
-    "label": "Ad edit",
-    "title": "Sahiyya+",
-    "videoId": "1_-FmX_dAKHL2p6bxSkhkGojsfOfIV5KW",
-    "category": "Production"
+    "poster": "assets/hero-clips/clip-01.webp",
+    "label": "ai",
+    "wide": false,
+    "workId": "1_-FmX_dAKHL2p6bxSkhkGojsfOfIV5KW",
+    "posterSm": "assets/hero-clips/clip-01-sm.webp"
   },
   {
     "src": "assets/hero-clips/clip-02.mp4",
-    "poster": "assets/hero-clips/clip-02.jpg",
-    "label": "Ad edit",
-    "title": "Zippo Lighter",
-    "videoId": "1zMPuIeeSvaukCuyuP6ItpF6nMbeo4Rho",
-    "category": "Production"
+    "poster": "assets/hero-clips/clip-02.webp",
+    "label": "ads",
+    "wide": false,
+    "workId": "1U79-54Yac9k2tbUq6u-pJPI61T7oJeN4",
+    "posterSm": "assets/hero-clips/clip-02-sm.webp"
   },
   {
     "src": "assets/hero-clips/clip-03.mp4",
-    "poster": "assets/hero-clips/clip-03.jpg",
-    "label": "UGC",
-    "title": "Honey Cream 01",
-    "videoId": "1iylCYEzlK98LjYfAsJerc-3md1OkBwWs",
-    "category": "UGC"
+    "poster": "assets/hero-clips/clip-03.webp",
+    "label": "ai3d",
+    "wide": false,
+    "workId": "1HcfDNBtEAPmXt6Pils-iG9ntXAZnQ4VE",
+    "posterSm": "assets/hero-clips/clip-03-sm.webp"
   },
   {
     "src": "assets/hero-clips/clip-04.mp4",
-    "poster": "assets/hero-clips/clip-04.jpg",
-    "label": "UGC",
-    "title": "Nak Kurangkan Ubat",
-    "videoId": "1NgooWRe116V5yZgiwC1z8U0Bc6vBThqi",
-    "category": "UGC"
+    "poster": "assets/hero-clips/clip-04.webp",
+    "label": "content",
+    "wide": false,
+    "workId": "1AymjYdDuMJ9NhNa5PYqObMLzl0BRB6QU",
+    "posterSm": "assets/hero-clips/clip-04-sm.webp"
   },
   {
     "src": "assets/hero-clips/clip-05.mp4",
-    "poster": "assets/hero-clips/clip-05.jpg",
-    "label": "3D animation",
-    "title": "Connie · Buah Pinggang 3D",
-    "videoId": "1kZLqBTKRQi2jtsAh8hI2x9NlNWDckYo0",
-    "category": "Animation"
+    "poster": "assets/hero-clips/clip-05.webp",
+    "label": "marketing",
+    "wide": true,
+    "workId": "1gDsIbjpM7drdJIv-4xA-Psm-Bmzwr4AS",
+    "posterSm": "assets/hero-clips/clip-05-sm.webp"
   },
   {
     "src": "assets/hero-clips/clip-06.mp4",
-    "poster": "assets/hero-clips/clip-06.jpg",
-    "label": "AI video",
-    "title": "Qis · Saya Pernah Tak…",
-    "videoId": "1tHbJRMseabPYN_AAmOl5suc1MR79RKEd",
-    "category": "Testimonial"
+    "poster": "assets/hero-clips/clip-06.webp",
+    "label": "aiugc",
+    "wide": false,
+    "workId": "1NgooWRe116V5yZgiwC1z8U0Bc6vBThqi",
+    "posterSm": "assets/hero-clips/clip-06-sm.webp"
   },
   {
     "src": "assets/hero-clips/clip-07.mp4",
-    "poster": "assets/hero-clips/clip-07.jpg",
-    "label": "Headtalk",
-    "title": "Nadi Malaysia · Kategori 5",
-    "videoId": "1tH1wDkgP0oOR7HodyRrhdpRdcE2u6USX",
-    "category": "Headtalk"
+    "poster": "assets/hero-clips/clip-07.webp",
+    "label": "ads",
+    "wide": false,
+    "workId": "1v5I4X_FcfZf6MW3Yetu3nFKHo7WbFQbp",
+    "posterSm": "assets/hero-clips/clip-07-sm.webp"
   },
   {
     "src": "assets/hero-clips/clip-08.mp4",
-    "poster": "assets/hero-clips/clip-08.jpg",
-    "label": "UGC",
-    "title": "Rutin Pagi Simple",
-    "videoId": "17oQxjJlVlsihA_cUW_iKw9li9UfCvzRg",
-    "category": "UGC"
-  },
-  {
-    "src": "assets/hero-clips/clip-09.mp4",
-    "poster": "assets/hero-clips/clip-09.jpg",
-    "label": "3D animation",
-    "title": "3 Bulan Selamat dari Dialisis",
-    "videoId": "1HcfDNBtEAPmXt6Pils-iG9ntXAZnQ4VE",
-    "category": "Animation"
-  },
-  {
-    "src": "assets/hero-clips/clip-10.mp4",
-    "poster": "assets/hero-clips/clip-10.jpg",
-    "label": "Story ad",
-    "title": "5 Tahun Lepas, Pilihan Beza",
-    "videoId": "1IWfroIfD6U1bn-LR-R2XuS_eoJD0sOg6",
-    "category": "Story"
-  },
-  {
-    "src": "assets/hero-clips/clip-11.mp4",
-    "poster": "assets/hero-clips/clip-11.jpg",
-    "label": "UGC",
-    "title": "Honey Cream 02",
-    "videoId": "1fMZxTwS5CahFlvmkNVkal08REngdPC_x",
-    "category": "UGC"
-  },
-  {
-    "src": "assets/hero-clips/clip-12.mp4",
-    "poster": "assets/hero-clips/clip-12.jpg",
-    "label": "AI video",
-    "title": "Puan Rohani",
-    "videoId": "1oRbVEjHtg-hklyZYiffMyR_Zd-M5eOR9",
-    "category": "Testimonial"
+    "poster": "assets/hero-clips/clip-08.webp",
+    "label": "content",
+    "wide": false,
+    "workId": "1M7dncSD0tYGmZwy_ILGaDOvaVTV0dVf-",
+    "posterSm": "assets/hero-clips/clip-08-sm.webp"
   }
 ]

@@ -3,17 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "drive": "node scripts/fetch-drive.mjs",
+    "sync:drive": "node scripts/sync-drive.mjs",
+    "prebuild": "npm run sync:drive",
+    "build": "node scripts/write-config.mjs",
     "clips": "node scripts/make-hero-clips.mjs",
     "config": "node scripts/write-config.mjs",
-    "build": "npm run drive && npm run posters && npm run config",
     "dev": "npm run config && node scripts/serve.mjs",
-    "posters": "node scripts/make-posters.mjs",
-    "check": "node scripts/check-embeds.mjs",
-    "og": "node scripts/make-og.mjs",
-    "dev:lan": "npm run config && node scripts/serve.mjs --host",
-    "share": "npm run config && node scripts/share.mjs",
     "phone": "npm run config && node scripts/serve.mjs --tunnel",
+    "og": "node scripts/make-og.mjs",
     "showcase": "node scripts/showcase-capture.mjs && node scripts/showcase-compose.mjs"
   },
   "devDependencies": {
