@@ -26,11 +26,14 @@ async function capture(name, ctxOpts) {
   await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; }));
   await page.evaluate(async () => {
     document.documentElement.style.scrollBehavior = 'auto';
-    const step = Math.round(innerHeight * 0.5);
-    for (let y = 0; y < document.documentElement.scrollHeight; y += step) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 180)); }
+    const step = Math.round(innerHeight * 0.4);
+    for (let y = 0; y < document.documentElement.scrollHeight; y += step) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 260)); }
     scrollTo(0, document.documentElement.scrollHeight); await new Promise((r) => setTimeout(r, 500));
     scrollTo(0, 0);
   });
+  // the portfolio renders when it nears the viewport and builds long carousels in idle chunks: wait for all cards
+  await page.waitForFunction(() => { const n = Number(document.querySelector('[data-car-n]')?.textContent || 0); return n > 0 && document.querySelectorAll('.carousel__track .card').length >= n; }, null, { timeout: 15000 });
+  await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; }));
   await page.waitForLoadState('networkidle');
   await page.evaluate(() => Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))));
   await sleep(1200);
@@ -66,13 +69,13 @@ async function capture(name, ctxOpts) {
   await sleep(300);
 
   const breaks = await page.evaluate(() => {
-    const sel = 'h1, h2, p, a.btn, .sticker, .clip, .card, .chip, .chips, .view-toggle, .lang, .nav, .contact__roles li, .footer, .carousel, .tear, .note';
+    const sel = 'h1, h2, p, a.btn, .sticker, .clip, .card, .chip, .chips, .view-toggle, .lang, .nav, .contact__roles li, .footer, .carousel, .tear, .note, .hero__services, .pillars, .pillar, .work__bar, .tags, .cat-cta';
     const box = (e) => { const r = e.getBoundingClientRect(); return [Math.round(r.top + scrollY), Math.round(r.bottom + scrollY)]; };
     const rects = [...document.querySelectorAll(sel)].map(box).filter(([a, b]) => b > a);
     // keep groups together: chips + their description, heading + toggle
-    rects.push([box(document.querySelector('.chips'))[0], box(document.querySelector('.cat-desc'))[1]]);
-    rects.push([box(document.querySelector('.work__head'))[0], box(document.querySelector('.cat-desc'))[1]]);
-    const sections = [...document.querySelectorAll('.hero, .reel, .work, .chips, .carousel, .contact, .contact__inner, .footer')].map((e) => Math.round(e.getBoundingClientRect().top + scrollY));
+    // heading → pillar cards → chips → description/toggle stay in one column
+    rects.push([box(document.querySelector('.work__head'))[0], box(document.querySelector('.work__bar'))[1]]);
+    const sections = [...document.querySelectorAll('.hero, .reel, .work, .pillars, .work__body, .carousel, .cat-cta, .contact, .contact__inner, .footer')].map((e) => Math.round(e.getBoundingClientRect().top + scrollY));
     return { height: document.documentElement.scrollHeight, width: document.documentElement.clientWidth, rects, sections };
   });
   writeFileSync(path.join(OUT, `.breaks-${name}.json`), JSON.stringify({ ...breaks, fab }, null, 1));
