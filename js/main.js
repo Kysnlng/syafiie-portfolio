@@ -11,6 +11,7 @@ const slowNet = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
 const postersOnly = reduceMotion || slowNet;                // hero: posters instead of video
 const isPhone = () => mq('(max-width: 640px)');
 const PAGE = 6;                                             // first N items, then "Load more"
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // refresh starts at the top
 
 /* ---------------- structure ---------------- */
 const PILLARS = {
@@ -188,7 +189,11 @@ async function boot() {
   $('[data-count-all]').textContent = state.items.length;
   const clips = cRes && cRes.ok ? await cRes.json() : [];
   buildReel(clips);
-  const fromHash = routeFromHash(location.hash);
+  // a refresh / restored tab always starts at the top; only a freshly opened deep link (#ai-video …) jumps to the portfolio
+  const navType = performance.getEntriesByType?.('navigation')?.[0]?.type;
+  const restored = navType === 'reload' || navType === 'back_forward';
+  if (restored && location.hash && routeFromHash(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+  const fromHash = restored ? null : routeFromHash(location.hash);
   const first = () => { if (!state.rendered) select(fromHash || { pillar: 'video', cat: 'all' }, { scroll: !!fromHash, instant: true, updateHash: false }); };
   if (fromHash) { first(); setTimeout(() => scrollToWork(true), 60); return; }
   renderPillars(); renderChips(); updateTexts();
@@ -274,7 +279,7 @@ function updateTexts() {
 
 /* ---------------- selection + transition ---------------- */
 let switchTimer = 0;
-function select({ pillar, cat }, { scroll = true, instant = false, updateHash = true } = {}) {
+function select({ pillar, cat }, { scroll = true, instant = false, updateHash = false } = {}) {
   const changed = pillar !== state.pillar || cat !== state.cat;
   state.rendered = true;
   state.pillar = pillar; state.cat = cat; state.tag = 'all'; state.shown = PAGE;
