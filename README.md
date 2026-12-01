@@ -86,6 +86,15 @@ Hero loops are separate: `npm run clips` rebuilds the 8 hero clips (pick them in
 5. **"Google is rate-limiting downloads":** wait 10–30 minutes and re-run. Cached assets are kept.
 6. **API key errors:** create a new API key in Google Cloud Console with the Drive API enabled and no application restriction, put it in `.env` (see `.env.example`), and re-run. The live site never needs the key.
 
+## Deploy (Vercel or any static host)
+
+`vercel.json` already configures Vercel: there's nothing to install, the build command is `node scripts/build-dist.mjs`, and the output directory is `dist/`. Import the GitHub repo in Vercel, leave the defaults, and every push to `master` redeploys.
+
+- The build copies only the public site files into `dist/`. Scripts, the README, the reports and `.env` are never published.
+- The Drive sync does **not** run on the host, so the host doesn't need the API key. Run `npm run sync:drive` locally, commit and push.
+- **WhatsApp number on Vercel:** either commit `data/config.js` after `npm run config`, or add `WHATSAPP_NUMBER` under Vercel → Project → Settings → Environment Variables and redeploy. Without the variable, the committed `data/config.js` is used.
+- Other hosts (Netlify, Cloudflare Pages): build command `node scripts/build-dist.mjs`, output folder `dist`. GitHub Pages serves the repo root as it is.
+
 ## Set the WhatsApp number
 
 The number is a **placeholder** (`60000000000`) until you set the real one: set `WHATSAPP_NUMBER` in `.env` (digits only with country code, e.g. `60123456789`), run `npm run config`, then commit and push.

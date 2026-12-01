@@ -5,7 +5,7 @@
   "scripts": {
     "sync:drive": "node scripts/sync-drive.mjs",
     "prebuild": "npm run sync:drive",
-    "build": "node scripts/write-config.mjs",
+    "build": "node scripts/build-dist.mjs",
     "clips": "node scripts/make-hero-clips.mjs",
     "config": "node scripts/write-config.mjs",
     "dev": "npm run config && node scripts/serve.mjs",
