@@ -11,7 +11,6 @@ const slowNet = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
 const postersOnly = reduceMotion || slowNet;                // hero: posters instead of video
 const isPhone = () => mq('(max-width: 640px)');
 const PAGE = 6;                                             // first N items, then "Load more"
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // refresh starts at the top
 
 /* ---------------- structure ---------------- */
 const PILLARS = {
@@ -189,13 +188,12 @@ async function boot() {
   $('[data-count-all]').textContent = state.items.length;
   const clips = cRes && cRes.ok ? await cRes.json() : [];
   buildReel(clips);
-  // a refresh / restored tab always starts at the top; only a freshly opened deep link (#ai-video …) jumps to the portfolio
-  const navType = performance.getEntriesByType?.('navigation')?.[0]?.type;
-  const restored = navType === 'reload' || navType === 'back_forward';
-  if (restored && location.hash && routeFromHash(location.hash)) history.replaceState(null, '', location.pathname + location.search);
-  const fromHash = restored ? null : routeFromHash(location.hash);
-  const first = () => { if (!state.rendered) select(fromHash || { pillar: 'video', cat: 'all' }, { scroll: !!fromHash, instant: true, updateHash: false }); };
-  if (fromHash) { first(); setTimeout(() => scrollToWork(true), 60); return; }
+  // phones and refreshes never auto-scroll (decided in index.html before the page renders);
+  // a deep link (#ai-video …) still pre-selects its category, and on desktop a fresh deep link scrolls to it
+  const noAutoScroll = !!window.__noAutoScroll;
+  const fromHash = routeFromHash(window.__initialHash || location.hash);
+  const first = () => { if (!state.rendered) select(fromHash || { pillar: 'video', cat: 'all' }, { scroll: false, instant: true, updateHash: false }); };
+  if (fromHash) { first(); if (!noAutoScroll) setTimeout(() => scrollToWork(true), 60); return; }
   renderPillars(); renderChips(); updateTexts();
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); first(); } }, { rootMargin: '250px 0px' });
   io.observe($('#work'));
@@ -229,11 +227,24 @@ function routeFromHash(h) {
 }
 const hashFor = () => (state.cat === 'all' || PILLARS[state.pillar].length === 1 ? HASH[state.pillar] : state.cat);
 window.addEventListener('hashchange', () => { const r = routeFromHash(location.hash); if (r) { select(r, { updateHash: false }); scrollToWork(); } });
-document.addEventListener('click', (e) => {          // in-page links to categories (hero service chips etc.)
+document.addEventListener('click', (e) => {          // in-page links: categories (hero chips) and #work / #contact / #top
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
-  const r = routeFromHash(a.getAttribute('href')); if (!r) return;
-  e.preventDefault(); select(r); scrollToWork();
+  const href = a.getAttribute('href');
+  const r = routeFromHash(href);
+  if (r) { e.preventDefault(); select(r); scrollToWork(); return; }
+  const target = href === '#top' ? document.body : href.length > 1 && document.getElementById(href.slice(1));
+  if (!target) return;
+  e.preventDefault();                                 // no #fragment in the URL → a refresh never jumps down
+  if (href === '#top') window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  else target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
 });
+// safety net: if the browser still jumps on load before the visitor touches anything, go back to the top
+if (window.__noAutoScroll) {
+  let touched = false;
+  ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, () => { touched = true; }, { once: true, passive: true }));
+  const top = () => { if (!touched && scrollY > 0) window.scrollTo(0, 0); };
+  window.addEventListener('load', () => { top(); setTimeout(top, 150); setTimeout(top, 600); }, { once: true });
+}
 
 /* ---------------- level 1: pillars ---------------- */
 function renderPillars() {
